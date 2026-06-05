@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immune System Explained</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            width: 90vw;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            background: rgba(0, 255, 255, 0.15);
+            border: 1px solid cyan;
+            padding: 20px;
+            width: 260px;
+            height: 420px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 20px cyan;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin: 0 20px;
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px cyan;
+        }
+
+        .card img {
+            width: 100%;  /* Makes the image take full width of the card */
+            height: 150px; /* Sets a consistent height for all images */
+            object-fit: contain; /* Ensures the whole image is visible without cropping */
+            margin: 10px 0;
+            border-radius: 10px;
+        }
+
+        /* Taskbar Styling - Now at Top Right */
+        .taskbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid cyan;
+            border-radius: 10px;
+            box-shadow: 0 0 10px cyan;
+            display: flex;
+            gap: 15px;
+            padding: 10px 15px;
+            z-index: 100;
+        }
+
+        .taskbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .taskbar a:hover {
+            background: cyan;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    
+    <!-- Taskbar (Moved to Top Right) -->
+    <nav class="taskbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="memberpage.html">Member Page</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="title">The Immune System</h1>
+        <p class="subtitle">Understanding how our body defends itself against diseases.</p>
+        <div class="scroll-container">
+            <div class="card" onclick="navigateTo('white_blood_cells.html')">
+                <h3>White Blood Cells</h3>
+                <img src="images/WBC.jpg" alt="White Blood Cells">
+                <p>Primary defense against infections.</p>
+            </div>
+
+            <div class="card" onclick="navigateTo('lymphatic_system.html')">
+                <h3>Lymphatic System</h3>
+                <img src="images/LymphaticSystem.jpg" alt="Lymphatic System">
+                <p>Network that helps remove toxins and waste.</p>
+            </div>
+
+            <div class="card" onclick="navigateTo('antibodies.html')">
+                <h3>Antibodies</h3>
+                <img src="images/Antibodies.jpg" alt="Antibodies">
+                <p>Proteins that neutralize threats.</p>
+            </div>
+
+            <div class="card" onclick="navigateTo('spleen.html')">
+                <h3>Spleen</h3>
+                <img src="images/Spleen.jpg" alt="Spleen">
+                <p>Filters blood and supports immunity.</p>
+            </div>
+
+            <div class="card" onclick="navigateTo('bone_marrow.html')">
+                <h3>Bone Marrow</h3>
+                <img src="images/bonemarrow.jpg" alt="Bone Marrow">
+                <p>Produces blood cells.</p>
+            </div>
+
+            <div class="card" onclick="navigateTo('thymus.html')">
+                <h3>Thymus</h3>
+                <img src="images/Thymus.jpg" alt="Thymus">
+                <p>Trains and develops T-cells.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg') });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+        
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+        
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>

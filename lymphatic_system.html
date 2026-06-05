@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lymphatic System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        canvas#bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+        }
+
+        .nav {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .nav a:hover {
+            background: cyan;
+            color: black;
+            transform: scale(1.1);
+        }
+
+        h1 {
+            color: cyan;
+            text-align: center;
+            text-shadow: 0 0 15px cyan;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 50%;
+            box-shadow: 0 0 20px cyan;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .content-box h2 {
+            font-size: 1.8rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: cyan;
+            text-shadow: 0 0 15px cyan;
+        }
+
+        .sketchfab-container {
+            width: 50%;
+            text-align: center;
+        }
+
+        .sketchfab-embed-wrapper iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px cyan;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg"></canvas>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="memberpage.html">Member Page</a>
+    </nav>
+
+    <h1>Lymphatic System</h1>
+
+    <div class="container">
+        <div class="content-box">
+            <h2>Overview</h2>
+            <p>The lymphatic system is a crucial part of the immune system, consisting of a network of lymphatic vessels, lymph nodes, and organs such as the spleen and thymus. It helps in fluid balance, immune responses, and fat absorption.</p>
+            <p>Lymph is a clear fluid that transports white blood cells, removes waste, and fights infections. Lymph nodes act as filters, trapping harmful pathogens before they can spread.</p>
+
+            <h2>Functions</h2>
+            <ul>
+                <li>Maintains fluid levels in body tissues.</li>
+                <li>Transports white blood cells and antibodies.</li>
+                <li>Removes toxins and waste from the body.</li>
+                <li>Plays a role in absorbing dietary fats from the intestines.</li>
+            </ul>
+
+            <h2>Key Organs</h2>
+            <ul>
+                <li><strong>Lymph Nodes:</strong> Filter lymph and trap harmful substances.</li>
+                <li><strong>Spleen:</strong> Removes old red blood cells and produces lymphocytes.</li>
+                <li><strong>Thymus:</strong> Matures T-cells for adaptive immunity.</li>
+                <li><strong>Tonsils:</strong> Guard against pathogens entering through the mouth and nose.</li>
+            </ul>
+        </div>
+
+        <div class="sketchfab-container">
+            <h2>3D Model</h2>
+            <div class="sketchfab-embed-wrapper">
+                <iframe title="Lymphatic System" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/286b841af50143e58d4c5fcbfd41fbbe/embed"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0x00ffff,
+            size: 1.2,
+            transparent: true,
+            opacity: 0.7
+        });
+
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>

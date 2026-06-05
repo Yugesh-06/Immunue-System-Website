@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Immune System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: black; 
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            cursor: none;
+        }
+        canvas { display: block; }
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px cyan, 0 0 20px cyan, 0 0 30px cyan;
+            animation: glitter 1.5s infinite alternate;
+        }
+        @keyframes glitter {
+            0% { text-shadow: 0 0 10px cyan, 0 0 20px cyan, 0 0 30px cyan; }
+            100% { text-shadow: 0 0 15px cyan, 0 0 25px cyan, 0 0 35px cyan; }
+        }
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.8;
+            text-shadow: 0 0 5px cyan;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: 2px solid cyan;
+            border-radius: 5px;
+            cursor: pointer;
+            background: transparent;
+            color: cyan;
+            transition: 0.3s;
+            box-shadow: 0 0 10px cyan;
+        }
+        .btn:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 20px cyan;
+        }
+        .cursor {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: cyan;
+            border-radius: 50%;
+            box-shadow: 0 0 10px cyan, 0 0 20px cyan;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    <div class="overlay">
+        <div class="title">
+             Immune System</div>
+        <div class="subtitle">Explore the wonders of human defense mechanisms</div>
+        <button class="btn" onclick="location.href='about.html'">Enter</button>
+
+    </div>
+    <div class="cursor" id="cursor"></div>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg') });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+        
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.getElementById('cursor');
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+    </script>
+</body>
+</html>

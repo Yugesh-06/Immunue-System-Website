@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the Immune System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .nav {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            background: #f39c12;
+        }
+
+        .main-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1200px;
+            padding: 40px 20px;
+        }
+
+        .content {
+            width: 55%;
+            text-align: left;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .embed-wrapper {
+            width: 40%;
+            margin-top: 80px; /* Moves the 3D model lower */
+        }
+
+        iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="memberpage.html">Member page</a>
+    </nav>
+
+    <div class="main-container">
+        <div class="content">
+            <h1>The Immune System</h1>
+            <h3>Innate Immunity</h3>
+            <p>The body's first line of defense, responding quickly but generally to pathogens. It includes barriers like skin, stomach acid, and certain immune cells.</p>
+
+            <h3>Adaptive Immunity</h3>
+            <p>A specialized response that "remembers" pathogens. It consists of B cells and T cells, which help the body react more effectively to future infections.</p>
+
+            <h3>Passive Immunity</h3>
+            <p>Short-term immunity obtained externally, such as through maternal antibodies in breast milk or antibody treatments.</p>
+
+            <h3>Active Immunity</h3>
+            <p>Developed through exposure to pathogens or vaccination, providing long-term protection by generating memory cells.</p>
+        </div>
+
+        <div class="embed-wrapper">
+            <iframe title="Human Lymphatic System" src="https://sketchfab.com/models/98f467a6a3db4c0b8e8ebb0e143eafcf/embed" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg') });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>

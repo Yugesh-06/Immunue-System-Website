@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thymus - Immune System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .nav {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .nav a {
+            color: cyan;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: 1px solid cyan;
+        }
+
+        .nav a:hover {
+            background: cyan;
+            color: black;
+        }
+
+        h1 {
+            color: cyan;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            z-index: 1;
+        }
+
+        .section {
+            padding: 15px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid cyan;
+            box-shadow: 0px 0px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        h2 {
+            color: cyan;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="memberpage.html">Member page</a>
+    </nav>
+
+    <div class="container">
+        <h1>Thymus</h1>
+
+        <div class="section">
+            <h2>What is the Thymus?</h2>
+            <p>The thymus is a small organ located behind the sternum that plays a crucial role in immune system development.</p>
+        </div>
+
+        <div class="section">
+            <h2>Function of the Thymus</h2>
+            <p>The thymus is responsible for the maturation of T cells, which help fight infections and recognize harmful pathogens.</p>
+        </div>
+
+        <div class="section">
+            <h2>Structure of the Thymus</h2>
+            <p>The thymus has two lobes and consists of an outer cortex and an inner medulla. Immature T cells develop in the cortex and migrate to the medulla to complete their training.</p>
+        </div>
+
+        <div class="section">
+            <h2>Role in Immunity</h2>
+            <p>The thymus helps distinguish between self and non-self cells, preventing autoimmune diseases.</p>
+        </div>
+
+        <div class="section">
+            <h2>Thymus and Aging</h2>
+            <p>The thymus gradually shrinks after puberty, reducing its immune function over time.</p>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0008;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

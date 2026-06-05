@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immune System - Antibodies</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: auto; /* Enable scrolling */
+            background: black;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: black; /* Ensure background remains black */
+        }
+
+        .nav {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .nav a {
+            color: cyan;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: cyan;
+            color: black;
+        }
+
+        .container {
+            width: 60%; /* Centered and readable width */
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px cyan;
+            text-align: center; /* Center text */
+            margin: auto; /* Center horizontally */
+            margin-top: 15vh; /* Move it lower for better centering */
+        }
+
+        h1 {
+            color: cyan;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        .section {
+            padding: 15px;
+            text-align: left; /* Keep paragraphs readable */
+        }
+
+        ul {
+            list-style-type: square;
+            color: cyan;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 90%; /* Adjust width for smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="work.html">How It Works</a>
+    </nav>
+
+    <div class="container">
+        <h1>Antibodies</h1>
+        <div class="section">
+            <p>
+                <strong>What are Antibodies?</strong><br>
+                Antibodies, or immunoglobulins (Ig), are specialized Y-shaped proteins that play a critical role in the immune system. 
+                They are produced by B lymphocytes (B cells) and function to identify and neutralize harmful pathogens such as bacteria, viruses, and toxins.
+            </p>
+            <p>
+                <strong>How do Antibodies Work?</strong><br>
+                Antibodies recognize and bind to specific molecules called antigens found on the surface of pathogens. 
+                This binding can:
+                <ul>
+                    <li>Neutralize pathogens by preventing them from entering host cells.</li>
+                    <li>Mark the pathogen for destruction by immune cells like macrophages.</li>
+                    <li>Trigger the complement system, which leads to the lysis (breaking apart) of harmful microbes.</li>
+                </ul>
+            </p>
+            <p>
+                <strong>Types of Antibodies</strong><br>
+                The human body produces five main classes of antibodies, each with a unique role:
+                <ul>
+                    <li><strong>IgG:</strong> The most abundant antibody in blood, providing long-term immunity after infection or vaccination.</li>
+                    <li><strong>IgA:</strong> Found in mucosal areas like the respiratory and gastrointestinal tracts; protects against infections at entry points.</li>
+                    <li><strong>IgM:</strong> The first antibody produced in response to infection.</li>
+                    <li><strong>IgE:</strong> Involved in allergic reactions and responses to parasites.</li>
+                    <li><strong>IgD:</strong> Plays a role in initiating B cell activation.</li>
+                </ul>
+            </p>
+            <p>
+                <strong>Importance of Antibodies</strong><br>
+                Antibodies are essential for immunity and are the basis for vaccines, which help the body develop immunity to diseases by stimulating antibody production. 
+                They are also used in medical treatments, such as monoclonal antibody therapies for conditions like cancer and autoimmune diseases.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 3000; // Optimized for performance
+        const positions = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>

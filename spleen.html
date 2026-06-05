@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spleen - Immune System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: white;
+            padding: 20px;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: black;
+        }
+
+        /* Canvas for Three.js Background */
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Navigation Bar */
+        .nav {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 2;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .nav a:hover {
+            background: red;
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 80px auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left Content */
+        .content-box {
+            background: rgba(0, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            margin-bottom: 20px;
+            width: 50%;
+            border: 1px solid cyan;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        h1 {
+            color: cyan;
+        }
+
+        /* Right Side 3D Model */
+        .sketchfab-embed-wrapper {
+            width: 45%;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .sketchfab-embed-wrapper iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Canvas -->
+    <canvas id="bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="organs.html">Organs</a>
+        <a href="memberpage.html">member page</a>
+        <a href="spleen.html">Spleen</a>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="container">
+        <!-- Left Content -->
+        <div>
+            <h1>Spleen in the Immune System</h1>
+
+            <div class="content-box">
+                <h2>Overview</h2>
+                <p>The spleen is a blood-filtering organ that removes microbes and destroys old or damaged red blood cells. It also plays a role in producing immune system components such as antibodies and lymphocytes.</p>
+            </div>
+
+            <div class="content-box">
+                <h2>Functions of the Spleen</h2>
+                <ul>
+                    <li>Filters blood and removes old red blood cells.</li>
+                    <li>Produces white blood cells (lymphocytes) to fight infections.</li>
+                    <li>Stores platelets, which help in blood clotting.</li>
+                    <li>Helps in responding to infections and diseases.</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h2>Spleen Structure</h2>
+                <p>The spleen consists of two main parts:</p>
+                <ul>
+                    <li><strong>Red Pulp:</strong> Filters blood, removes damaged cells, and stores platelets.</li>
+                    <li><strong>White Pulp:</strong> Contains immune cells like lymphocytes, which help fight infections.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side 3D Model -->
+        <div class="sketchfab-embed-wrapper">
+            <h2>3D Model of the Spleen</h2>
+            <iframe title="Spleen" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true"
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                src="https://sketchfab.com/models/621be4748b6b44fab11da23dc5d880c9/embed">
+            </iframe>
+            <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;">
+                <a href="https://sketchfab.com/3d-models/spleen-621be4748b6b44fab11da23dc5d880c9"
+                   target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Spleen Model</a> on Sketchfab
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg') });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+        
+        // Particle System
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 5000;
+        const positions = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 500;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00ffff, size: 1, transparent: true });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+        
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+
+</body>
+</html>
